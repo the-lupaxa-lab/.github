@@ -2,6 +2,8 @@ name: Link Checker
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - ".github/workflows/link-checker.yml"
       - "**/*.md"

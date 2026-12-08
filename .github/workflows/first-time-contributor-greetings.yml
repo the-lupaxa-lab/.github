@@ -3,8 +3,6 @@ name: First-Time Contributor Greetings
 on:
   pull_request:
     types: [opened]
-    branches-ignore:
-      - 'dependabot/**'
 
   issues:
     types: [opened]
@@ -22,6 +20,7 @@ permissions:
 jobs:
   first-time-contributor-greeting:
     name: First-Time Contributor Greetings
+    if: ${{ github.actor != 'dependabot[bot]' }}
     uses: the-lupaxa-project/workflows/.github/workflows/reusable-first-time-contributor-greetings.yml@master
     secrets:
       repo-token: ${{ secrets.GITHUB_TOKEN }}
@@ -30,14 +29,14 @@ jobs:
     name: Generate Workflow Summary
     needs:
       - first-time-contributor-greeting
-    if: always()
+    if: ${{ always() && github.actor != 'dependabot[bot]' }}
     uses: the-lupaxa-project/workflows/.github/workflows/reusable-workflow-summary.yml@master
 
   generate-workflow-notifications:
     name: Generate Workflow Notifications
     needs:
       - generate-workflow-summary
-    if: always()
+    if: ${{ always() && github.actor != 'dependabot[bot]' }}
     uses: the-lupaxa-project/workflows/.github/workflows/reusable-workflow-notifier.yml@master
     with:
       notify_on_results: "failure,timed_out"
